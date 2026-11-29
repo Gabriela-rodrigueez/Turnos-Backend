@@ -19,10 +19,10 @@ public class ReservaPresencialRequestDTO {
     @Schema(description = "Identificador único del profesional médico", example = "1")
     private Long profesionalId;
 
-    @Schema(description = "Identificador único de la especialidad médica", example = "1")
+    @Schema(description = "Campo opcional de compatibilidad (no requerido cuando se reserva por turnoId)", example = "1")
     private Long especialidadId;
 
-    @Schema(description = "Identificador único de la sede hospitalaria", example = "1")
+    @Schema(description = "Campo opcional de compatibilidad (no requerido cuando se reserva por turnoId)", example = "1")
     private Long sedeId;
 
     @Future(message = "La fecha y hora del turno deben ser en el futuro")

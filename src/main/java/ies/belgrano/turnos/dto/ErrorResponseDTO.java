@@ -1,13 +1,26 @@
 package ies.belgrano.turnos.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.time.LocalDateTime;
 import java.util.Map;
 
+@Schema(description = "DTO estándar de respuesta ante errores de validación, seguridad o negocio")
 public class ErrorResponseDTO {
+
+    @Schema(description = "Fecha y hora en que ocurrió el error", example = "2026-10-20T10:15:30")
     private LocalDateTime timestamp;
+
+    @Schema(description = "Código de estado HTTP", example = "400")
     private int status;
+
+    @Schema(description = "Título descriptivo del error HTTP", example = "Datos de Solicitud Inválidos")
     private String error;
+
+    @Schema(description = "Mensaje detallado del error", example = "Uno o más campos no cumplen con las validaciones requeridas.")
     private String message;
+
+    @Schema(description = "Mapa opcional con errores específicos por campo en validaciones de entrada")
     private Map<String, String> detalles;
 
     public ErrorResponseDTO() {

@@ -38,20 +38,20 @@ public class AdminTurnoController {
     @EsAdministrador
     @Operation(
             summary = "Agendar turno presencial administrativo",
-            description = "Permite al personal administrativo agendar un turno médico presencial indicando pacienteId, profesionalId, especialidadId, sedeId y fechaHora."
+            description = "Permite al personal administrativo agendar un turno médico presencial para un paciente sobre un slot en estado DISPONIBLE, indicando turnoId (o bien profesionalId y fechaHora) junto con pacienteId."
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "201", description = "Turno presencial agendado exitosamente",
                     content = @Content(schema = @Schema(implementation = TurnoResponseDTO.class))),
-            @ApiResponse(responseCode = "400", description = "Datos de entrada inválidos o faltantes (ej. campos nulos o fecha en el pasado)",
+            @ApiResponse(responseCode = "400", description = "Datos de entrada inválidos o faltantes (ej. pacienteId nulo, fecha en el pasado o falta de turnoId)",
                     content = @Content(schema = @Schema(implementation = ErrorResponseDTO.class))),
             @ApiResponse(responseCode = "401", description = "No autenticado: Se requiere token JWT válido",
                     content = @Content(schema = @Schema(implementation = ErrorResponseDTO.class))),
             @ApiResponse(responseCode = "403", description = "Acceso denegado: Se requiere rol ADMINISTRADOR",
                     content = @Content(schema = @Schema(implementation = ErrorResponseDTO.class))),
-            @ApiResponse(responseCode = "404", description = "Paciente, Profesional, Especialidad o Sede no encontrados",
+            @ApiResponse(responseCode = "404", description = "Paciente o slot de turno no encontrados",
                     content = @Content(schema = @Schema(implementation = ErrorResponseDTO.class))),
-            @ApiResponse(responseCode = "409", description = "Conflicto de horario: El profesional ya tiene un turno reservado en ese mismo horario",
+            @ApiResponse(responseCode = "409", description = "Conflicto: El slot ya no se encuentra en estado DISPONIBLE o el horario del turno ya expiró",
                     content = @Content(schema = @Schema(implementation = ErrorResponseDTO.class))),
             @ApiResponse(responseCode = "500", description = "Error interno del servidor",
                     content = @Content(schema = @Schema(implementation = ErrorResponseDTO.class)))

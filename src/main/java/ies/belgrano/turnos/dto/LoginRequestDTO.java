@@ -4,19 +4,20 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 
+@Schema(description = "Credenciales de inicio de sesión polimórficas. Enviar únicamente dni (paciente), matricula (médico) o legajo (administrador) junto con password.")
 public class LoginRequestDTO {
 
-    @Schema(description = "DNI del paciente (7 u 8 dígitos)", example = "35111222")
+    @Schema(description = "DNI del paciente (7 u 8 dígitos). Excluyente con matricula y legajo.", example = "35111222")
     private String dni;
 
-    @Schema(description = "Matrícula profesional médica", example = "M-12345")
+    @Schema(description = "Matrícula profesional médica. Excluyente con dni y legajo.", example = "")
     private String matricula;
 
-    @Schema(description = "Número de legajo administrativo", example = "8841")
+    @Schema(description = "Número de legajo administrativo. Excluyente con dni y matricula.", example = "")
     private String legajo;
 
     @NotBlank(message = "La contraseña es obligatoria")
-    @Schema(description = "Contraseña de acceso", example = "Password123")
+    @Schema(description = "Contraseña de acceso", example = "Password123", requiredMode = Schema.RequiredMode.REQUIRED)
     private String password;
 
     public LoginRequestDTO() {

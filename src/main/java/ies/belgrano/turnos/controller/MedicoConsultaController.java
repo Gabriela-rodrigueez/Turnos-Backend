@@ -19,12 +19,14 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/v1/medico/consultas")
 @Tag(name = "Atención Médica", description = "Endpoints para el registro de atención clínica en consultorio por profesionales médicos")
+@SecurityRequirement(name = "bearerAuth")
 public class MedicoConsultaController {
 
     private final HistoriaClinicaService historiaClinicaService;

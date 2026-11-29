@@ -74,7 +74,7 @@ public class AdminPacienteController {
                     content = @Content(array = @ArraySchema(schema = @Schema(implementation = PacienteResponseDTO.class)))),
             @ApiResponse(responseCode = "401", description = "No autenticado: Se requiere token JWT válido",
                     content = @Content(schema = @Schema(implementation = ErrorResponseDTO.class))),
-            @ApiResponse(responseCode = "403", description = "Acceso denegado: Se requiere rol ADMINISTRADOR",
+            @ApiResponse(responseCode = "403", description = "Acceso denegado: Se requiere rol MÉDICO o ADMINISTRADOR",
                     content = @Content(schema = @Schema(implementation = ErrorResponseDTO.class))),
             @ApiResponse(responseCode = "500", description = "Error interno del servidor",
                     content = @Content(schema = @Schema(implementation = ErrorResponseDTO.class)))

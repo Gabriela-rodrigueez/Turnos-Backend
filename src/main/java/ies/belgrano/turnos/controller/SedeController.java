@@ -4,6 +4,9 @@ import ies.belgrano.turnos.dto.SedeDTO;
 import ies.belgrano.turnos.service.SedeService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -33,8 +36,10 @@ public class SedeController {
     // @Operation y @ApiResponses: Son anotaciones de Swagger para documentar qué hace el endpoint 
     @Operation(summary = "Listar todas las sedes", description = "Retorna una lista de todas las sedes hospitalarias.")
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Lista obtenida exitosamente"),
-            @ApiResponse(responseCode = "204", description = "No se encontraron sedes (Cuerpo vacío)")
+            @ApiResponse(responseCode = "200", description = "Lista obtenida exitosamente",
+                    content = @Content(array = @ArraySchema(schema = @Schema(implementation = SedeDTO.class)))),
+            @ApiResponse(responseCode = "204", description = "No se encontraron sedes (Cuerpo vacío)",
+                    content = @Content)
     })
     public ResponseEntity<List<SedeDTO>> listarSedes() {
         
@@ -54,8 +59,10 @@ public class SedeController {
     @Operation(summary = "Listar sedes de un profesional médico",
                description = "Retorna las sedes hospitalarias donde el profesional médico tiene turnos o agenda asignada. Si no hay registros, retorna 204 No Content.")
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Lista de sedes del profesional obtenida exitosamente"),
-            @ApiResponse(responseCode = "204", description = "No se encontraron sedes asociadas al profesional (Cuerpo vacío)")
+            @ApiResponse(responseCode = "200", description = "Lista de sedes del profesional obtenida exitosamente",
+                    content = @Content(array = @ArraySchema(schema = @Schema(implementation = SedeDTO.class)))),
+            @ApiResponse(responseCode = "204", description = "No se encontraron sedes asociadas al profesional (Cuerpo vacío)",
+                    content = @Content)
     })
     public ResponseEntity<List<SedeDTO>> listarSedesPorProfesional(
             @Parameter(description = "ID del profesional médico")

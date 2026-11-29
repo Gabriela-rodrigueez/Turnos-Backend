@@ -30,6 +30,7 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
@@ -65,15 +66,20 @@ public class TurnoController {
 
     @PostMapping("/reserva")
     @EsPacienteOAdministrador
-    @Operation(summary = "Crear reserva de turno", description = "Permite a un paciente reservar un turno con un profesional, especialidad y sede en una fecha/hora determinada.")
+    @SecurityRequirement(name = "bearerAuth")
+    @Operation(summary = "Crear reserva de turno", description = "Permite a un paciente o administrador reservar un turno sobre un slot en estado DISPONIBLE enviando turnoId (o profesionalId + fechaHora). Si el usuario es PACIENTE, se asigna automáticamente su propio pacienteId.")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "201", description = "Turno reservado exitosamente",
                     content = @Content(schema = @Schema(implementation = TurnoResponseDTO.class))),
             @ApiResponse(responseCode = "400", description = "Datos de entrada inválidos o faltantes",
                     content = @Content(schema = @Schema(implementation = ErrorResponseDTO.class))),
-            @ApiResponse(responseCode = "404", description = "Paciente, Profesional, Especialidad o Sede no encontrados",
+            @ApiResponse(responseCode = "401", description = "No autenticado: Requiere token JWT válido",
                     content = @Content(schema = @Schema(implementation = ErrorResponseDTO.class))),
-            @ApiResponse(responseCode = "409", description = "Conflicto de horario: El profesional ya tiene un turno reservado en ese mismo horario",
+            @ApiResponse(responseCode = "403", description = "Acceso denegado: Se requiere rol PACIENTE o ADMINISTRADOR",
+                    content = @Content(schema = @Schema(implementation = ErrorResponseDTO.class))),
+            @ApiResponse(responseCode = "404", description = "Paciente o slot de turno no encontrados",
+                    content = @Content(schema = @Schema(implementation = ErrorResponseDTO.class))),
+            @ApiResponse(responseCode = "409", description = "Conflicto: El turno ya no está DISPONIBLE o el horario ya expiró",
                     content = @Content(schema = @Schema(implementation = ErrorResponseDTO.class)))
     })
     public ResponseEntity<TurnoResponseDTO> reservarTurno(@Valid @RequestBody ReservaTurnoRequestDTO request) {
@@ -83,10 +89,15 @@ public class TurnoController {
 
     @PatchMapping("/{id}/cancelar")
     @EsPacienteOMedicoOAdministrador
-    @Operation(summary = "Cancelar reserva de turno", description = "Cambia el estado de un turno activo a CANCELADO.")
+    @SecurityRequirement(name = "bearerAuth")
+    @Operation(summary = "Cancelar reserva de turno", description = "Cambia el estado de un turno activo a CANCELADO. Pacientes y médicos solo pueden cancelar sus propios turnos.")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Turno cancelado exitosamente",
                     content = @Content(schema = @Schema(implementation = TurnoResponseDTO.class))),
+            @ApiResponse(responseCode = "401", description = "No autenticado: Requiere token JWT válido",
+                    content = @Content(schema = @Schema(implementation = ErrorResponseDTO.class))),
+            @ApiResponse(responseCode = "403", description = "Acceso denegado: No tiene permiso para cancelar un turno ajeno",
+                    content = @Content(schema = @Schema(implementation = ErrorResponseDTO.class))),
             @ApiResponse(responseCode = "404", description = "No se encontró el turno especificado",
                     content = @Content(schema = @Schema(implementation = ErrorResponseDTO.class)))
     })
@@ -99,6 +110,7 @@ public class TurnoController {
 
     @PatchMapping("/{id}/estado")
     @EsMedicoOAdministrador
+    @SecurityRequirement(name = "bearerAuth")
     @Operation(
             summary = "Actualizar estado de un turno",
             description = "Permite modificar el estado de un turno a ASISTIDO, CANCELADO o RESERVADO. Si el usuario es médico, solo puede modificar sus propios turnos."

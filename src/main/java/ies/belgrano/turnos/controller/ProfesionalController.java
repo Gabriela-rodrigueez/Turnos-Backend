@@ -4,6 +4,9 @@ import ies.belgrano.turnos.dto.ProfesionalDTO;
 import ies.belgrano.turnos.service.ProfesionalService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -30,8 +33,10 @@ public class ProfesionalController {
     @Operation(summary = "Listar profesionales con filtros opcionales", 
                description = "Retorna profesionales filtrados por especialidadId y/o sedeId. Si no hay resultados, retorna 204.")
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Lista obtenida exitosamente"),
-            @ApiResponse(responseCode = "204", description = "No se encontraron profesionales con esos criterios")
+            @ApiResponse(responseCode = "200", description = "Lista obtenida exitosamente",
+                    content = @Content(array = @ArraySchema(schema = @Schema(implementation = ProfesionalDTO.class)))),
+            @ApiResponse(responseCode = "204", description = "No se encontraron profesionales con esos criterios",
+                    content = @Content)
     })
     public ResponseEntity<List<ProfesionalDTO>> listarProfesionales(
             @Parameter(description = "ID opcional de la especialidad para filtrar") 

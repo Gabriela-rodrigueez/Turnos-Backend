@@ -35,10 +35,10 @@ public class PacienteResponseDTO {
     @Schema(description = "Nombre de la obra social asociada", example = "OSEP Mendoza")
     private String obraSocialNombre;
 
-    @Schema(description = "ID del tutor legal (en caso de ser menor de edad)", example = "null")
+    @Schema(description = "ID del tutor legal (en caso de ser menor de edad)", nullable = true)
     private Long tutorId;
 
-    @Schema(description = "Nombre completo del tutor legal", example = "null")
+    @Schema(description = "Nombre completo del tutor legal", nullable = true)
     private String tutorNombreCompleto;
 
     public PacienteResponseDTO() {

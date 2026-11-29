@@ -59,6 +59,7 @@ public class GeneracionSlotsResponseDTO {
         return totalSlotsGenerados;
     }
 
+    @Schema(hidden = true)
     public int getCantidadSlotsGenerados() {
         return totalSlotsGenerados;
     }

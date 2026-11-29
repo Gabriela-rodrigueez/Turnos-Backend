@@ -21,12 +21,14 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController
 @RequestMapping("/api/v1/pacientes")
 @Tag(name = "Pacientes", description = "API REST para gestión de pacientes, búsqueda clínica y consulta de sus turnos")
+@SecurityRequirement(name = "bearerAuth")
 public class PacienteController {
 
     private final PacienteService pacienteService;
@@ -73,6 +75,10 @@ public class PacienteController {
                     content = @Content(array = @ArraySchema(schema = @Schema(implementation = TurnoResponseDTO.class)))),
             @ApiResponse(responseCode = "204", description = "El paciente existe pero no posee turnos agendados (Cuerpo vacío)",
                     content = @Content),
+            @ApiResponse(responseCode = "401", description = "No autenticado: Se requiere token JWT válido",
+                    content = @Content(schema = @Schema(implementation = ErrorResponseDTO.class))),
+            @ApiResponse(responseCode = "403", description = "Acceso denegado: Se requiere rol PACIENTE o ADMINISTRADOR",
+                    content = @Content(schema = @Schema(implementation = ErrorResponseDTO.class))),
             @ApiResponse(responseCode = "404", description = "No se encontró el paciente con el ID especificado",
                     content = @Content(schema = @Schema(implementation = ErrorResponseDTO.class))),
             @ApiResponse(responseCode = "500", description = "Error interno del servidor",

@@ -1,16 +1,33 @@
 package ies.belgrano.turnos.dto;
 
 import ies.belgrano.turnos.model.Rol;
+import io.swagger.v3.oas.annotations.media.Schema;
 
+@Schema(description = "DTO de respuesta de autenticación con token JWT y datos de sesión del usuario")
 public class LoginResponseDTO {
 
+    @Schema(description = "Token JWT firmado para autenticar las peticiones posteriores", example = "eyJhbGciOiJIUzI1NiJ9...")
     private String token;
+
+    @Schema(description = "Esquema del token de autorización", example = "Bearer")
     private String tipoToken = "Bearer";
+
+    @Schema(description = "Identificador único del usuario en el sistema", example = "1")
     private Long usuarioId;
+
+    @Schema(description = "Identificador del perfil de paciente (nulo si no es PACIENTE)", example = "1")
     private Long pacienteId;
+
+    @Schema(description = "Identificador del perfil profesional (nulo si no es MEDICO)", example = "null")
     private Long profesionalId;
+
+    @Schema(description = "Nombre completo del usuario autenticado", example = "Juan González")
     private String nombreCompleto;
+
+    @Schema(description = "Correo electrónico registrado", example = "juan.gonzalez@gmail.com")
     private String email;
+
+    @Schema(description = "Rol asignado al usuario (PACIENTE, MEDICO, ADMINISTRADOR)", example = "PACIENTE")
     private Rol rol;
 
     public LoginResponseDTO() {

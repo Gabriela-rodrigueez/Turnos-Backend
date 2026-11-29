@@ -1,11 +1,23 @@
 package ies.belgrano.turnos.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
+@Schema(description = "DTO con la información resumida de un profesional médico")
 public class ProfesionalDTO {
-    
+
+    @Schema(description = "Identificador único del profesional", example = "1")
     private Long id;
+
+    @Schema(description = "Nombre(s) del profesional", example = "Roberto")
     private String nombre;
+
+    @Schema(description = "Apellido(s) del profesional", example = "Pérez")
     private String apellido;
+
+    @Schema(description = "Especialidad(es) médica(s) asociadas", example = "Cardiología")
     private String especialidad;
+
+    @Schema(description = "Sede hospitalaria asignada", example = "Sede Principal")
     private String sede;
 
     // Constructor vacío 

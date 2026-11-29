@@ -18,6 +18,7 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -38,7 +39,9 @@ public class AuthController {
     @ApiResponses(value = {
             @ApiResponse(responseCode = "201", description = "Paciente registrado exitosamente",
                     content = @Content(schema = @Schema(implementation = LoginResponseDTO.class))),
-            @ApiResponse(responseCode = "400", description = "Datos de registro inválidos (email, DNI o formato)",
+            @ApiResponse(responseCode = "400", description = "Datos de registro inválidos (email, DNI, contraseña o formato)",
+                    content = @Content(schema = @Schema(implementation = ErrorResponseDTO.class))),
+            @ApiResponse(responseCode = "404", description = "Obra social especificada no encontrada",
                     content = @Content(schema = @Schema(implementation = ErrorResponseDTO.class))),
             @ApiResponse(responseCode = "409", description = "Conflicto: El DNI o Email ya se encuentran registrados",
                     content = @Content(schema = @Schema(implementation = ErrorResponseDTO.class)))
@@ -67,11 +70,14 @@ public class AuthController {
     }
 
     @GetMapping("/me")
+    @SecurityRequirement(name = "bearerAuth")
     @Operation(summary = "Obtener perfil del usuario autenticado", description = "Retorna la información del usuario en sesión utilizando el token JWT del header Authorization.")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Datos de perfil obtenidos con éxito",
                     content = @Content(schema = @Schema(implementation = LoginResponseDTO.class))),
             @ApiResponse(responseCode = "401", description = "Token JWT ausente, no válido o expirado",
+                    content = @Content(schema = @Schema(implementation = ErrorResponseDTO.class))),
+            @ApiResponse(responseCode = "404", description = "Usuario activo no encontrado",
                     content = @Content(schema = @Schema(implementation = ErrorResponseDTO.class)))
     })
     public ResponseEntity<LoginResponseDTO> obtenerPerfil(HttpServletRequest request) {
